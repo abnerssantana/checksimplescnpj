@@ -1,12 +1,41 @@
+# Dependabot: uma rodada por semana (segunda 9h), tudo agrupado para gerar poucos PRs.
+# Correções de segurança chegam num PR só, assim que saem.
+# Majors do núcleo ficam de fora: sobem na mão, com teste.
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  - package-ecosystem: npm
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore
+      include: scope
+    labels:
+      - dependencies
     groups:
-      npm-minor-patch:
+      seguranca:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      pacotes:
+        applies-to: version-updates
         update-types:
-          - "minor"
-          - "patch"
+          - minor
+          - patch
+    ignore:
+      - dependency-name: next
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: tailwindcss
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
