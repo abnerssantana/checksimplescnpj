@@ -1,0 +1,29 @@
+# Gerado pela pasta central-dependabot. Não edite aqui: mude o modelo e rode "aplicar".
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    # Dias 1 e 15, às 9h. Correção de segurança não espera esta agenda.
+    schedule:
+      interval: cron
+      cronjob: "0 9 1,15 * *"
+      timezone: America/Sao_Paulo
+    # Só sugere versões publicadas há pelo menos 7 dias.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      seguranca:
+        applies-to: security-updates
+        patterns: ["*"]
+      quinzenal:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+    # Versão major é decisão manual, projeto a projeto.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

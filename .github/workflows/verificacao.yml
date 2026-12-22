@@ -1,0 +1,31 @@
+# Gerado pela pasta central-dependabot. Não edite aqui: mude o modelo e rode "aplicar".
+# Confere os PRs de atualização no GitHub, sem gastar build da Vercel.
+name: Verificação
+on:
+  pull_request:
+    paths: [package.json, package-lock.json]
+permissions:
+  contents: read
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx next typegen
+      - name: Tipos (até 0 erros já existentes)
+        run: |
+          npx tsc --noEmit > tipos.log || true
+          n=$(grep -c 'error TS' tipos.log || true)
+          cat tipos.log
+          echo "$n erro(s) de tipo"
+          [ "$n" -le 0 ]
+      - run: npm test --if-present

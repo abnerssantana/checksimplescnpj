@@ -4,5 +4,6 @@
     "deploymentEnabled": {
       "dependabot/**": false
     }
-  }
+  },
+  "ignoreCommand": "P=$VERCEL_GIT_PREVIOUS_SHA; [ -n \"$P\" ] && [ \"$P\" != \"$VERCEL_GIT_COMMIT_SHA\" ] && git diff --quiet \"$P\" HEAD -- . \":!docs\" \":!.claude\" \":!.github\" \":!README.md\" \":!CLAUDE.md\" \":!AGENTS.md\" || exit 1"
 }
