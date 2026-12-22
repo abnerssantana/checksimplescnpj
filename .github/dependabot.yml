@@ -1,4 +1,4 @@
-# Dependabot: uma rodada por semana (segunda 9h), tudo agrupado para gerar poucos PRs.
+# Dependabot: uma rodada a cada 15 dias (dias 1 e 15, 9h), tudo agrupado para gerar poucos PRs.
 # Correções de segurança chegam num PR só, assim que saem.
 # Majors do núcleo ficam de fora: sobem na mão, com teste.
 version: 2
@@ -6,9 +6,8 @@ updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
+      interval: cron
+      cronjob: "0 9 1,15 * *"
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 3
     commit-message:
